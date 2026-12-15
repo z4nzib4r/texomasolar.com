@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { nav, site, url } from '../data/site';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href={url('/')}>
+      <Image src={logo} alt="Texoma Solar home" height={64} densities={[1, 2]} loading="eager" />
+    </a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path class="open" d="M3 7h18M3 12h18M3 17h18" /><path class="close" d="M5 5l14 14M19 5L5 19" />
+      </svg>
+      <span class="sr">Menu</span>
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn call" href={site.phoneHref} aria-label={`Call ${site.phone}`}>
+      <span class="wide">{site.phone}</span><span class="narrow">Call</span>
+    </a>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.toggle')!;
+  const set = (open: boolean) => {
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => set(!header.classList.contains('is-open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); toggle.focus(); }
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 1rem 2rem; min-height: 5.25rem; }
+  .logo { margin-right: auto; flex: none; }
+  .logo img { height: 4rem; width: auto; }
+  nav ul { display: flex; gap: 2rem; }
+  nav a { display: block; padding: 0.5rem 0; color: var(--navy); text-decoration: none; font-weight: 550; border-bottom: 2px solid transparent; white-space: nowrap; }
+  nav a:hover, nav a[aria-current] { border-color: var(--gold); }
+  .call { min-height: 2.75rem; padding: 0.5rem 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .narrow, .toggle { display: none; }
+  .close { display: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (max-width: 60rem) {
+    .bar { gap: 0 0.75rem; min-height: 0; padding-block: 0.6rem; flex-wrap: wrap; }
+    .logo img { height: 3.25rem; }
+    .call { order: 1; }
+    .toggle { order: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--navy); cursor: pointer; border-radius: var(--radius); }
+    nav { order: 3; display: none; width: 100%; padding-top: 0.6rem; }
+    nav ul { display: block; }
+    nav a { padding: 0.9rem 0; font-size: 1.15rem; border-bottom: 0; border-top: 1px solid var(--line); }
+    nav a[aria-current] { font-weight: 750; }
+    .is-open nav { display: block; }
+    .is-open .open { display: none; }
+    .is-open .close { display: inline; }
+  }
+  @media (max-width: 30rem) { .wide { display: none; } .narrow { display: inline; } }
+  /* Menu stays reachable without JavaScript */
+  @media (scripting: none) { .toggle { display: none; } nav { display: block; } }
+</style>

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import badge from '../assets/bold-electric.png';
+import { nav, site, url } from '../data/site';
+---
+<footer class="navy">
+  <div class="wrap grid">
+    <div class="brand">
+      <Image src={badge} alt="Bold Electric, commercial and residential" width={150} densities={[1, 2]} />
+      <p>Texoma Solar is a {site.legal} company.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href={url('/')}>Home</a></li>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <address>
+      <a class="phone" href={site.phoneHref}>{site.phone}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.mapUrl}>{site.street}<br />{site.city}, {site.state} {site.zip}</a>
+    </address>
+    <div class="licenses">
+      <p>Texas Master Electrician<br /><strong>{site.masterLicense}</strong></p>
+      <p>Texas Electrical Contractor<br /><strong>{site.contractorLicense}</strong></p>
+    </div>
+  </div>
+  <div class="wrap base">
+    <p>© {new Date().getFullYear()} Texoma Solar</p>
+    <p><a href={site.facebook}>Facebook</a> <a href={site.linkedin}>LinkedIn</a></p>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--navy-deep); font-size: 1rem; }
+  .grid { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1.1fr; gap: 2.5rem; padding-block: clamp(3rem, 6vw, 5rem) 3rem; }
+  .brand p { margin-top: 1.25rem; max-width: 15em; }
+  a { text-decoration: none; display: inline-block; padding-block: 0.3rem; }
+  a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.25em; }
+  address { font-style: normal; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+  .phone { color: #fff; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+  .licenses p + p { margin-top: 1rem; }
+  strong { color: #fff; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-bottom: 2rem; align-items: center; }
+  .base a { margin-right: 1.25rem; }
+  .base a:last-child { margin-right: 0; }
+  @media (max-width: 60rem) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 34rem) { .grid { grid-template-columns: 1fr; gap: 2rem; } }
+</style>

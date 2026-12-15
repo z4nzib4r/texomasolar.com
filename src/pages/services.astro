@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { photo } from '../data/photos';
+import { services, url } from '../data/site';
+
+const questions = [
+  ['Will solar keep my lights on in a power outage?', 'Not on its own, in most cases. Standard grid-tied solar shuts off when the grid goes down, to protect the people repairing the lines. To keep power during an outage you need a battery or a generator as well. If that matters to you, mention it early, because it changes the design.'],
+  ['Do I need a bigger electrical panel for an EV charger?', 'Sometimes. It depends on your panel size and what else runs on it. We check the load first. A smaller circuit can often charge a car overnight without an upgrade.'],
+  ['Can you work on a system someone else installed?', 'Tell us what you have and what it is doing. Photos of the inverter, panel and any error messages help us tell you quickly whether we can take it on.'],
+  ['What should I have ready for a consultation?', 'A recent electric bill, a photo of your electrical panel with the door open, and a short list of what you want to power. If you don’t have those yet, call anyway.'],
+];
+---
+<Base
+  title="Solar, EV Charger, Tesla & Generator Services | Texoma Solar"
+  description="Solar wiring, EV charger installation, Tesla energy equipment and backup generators for homes and businesses in the Texoma region, led by a Texas Master Electrician."
+>
+  <div class="wrap page-head">
+    <h1>Electrical work for homes and businesses</h1>
+    <p class="lead">Solar, charging and backup power all meet at your electrical panel. We plan them together, whether you need one now or all of them over time.</p>
+  </div>
+
+  <div class="wrap list">
+    {services.map((s) => (
+      <section id={s.id}>
+        <h2>{s.name}</h2>
+        <div class="body">{s.body.map((p) => <p>{p}</p>)}</div>
+        <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+
+  <section class="navy">
+    <div class="wrap commercial">
+      <Image src={photo('rooftop-array')} alt="Solar array covering a large commercial roof" widths={[600, 1000, 1500]} sizes="(max-width: 60rem) 100vw, 50vw" />
+      <div>
+        <h2>Planning something larger?</h2>
+        <p class="lead">We also manage and build commercial rooftop and utility-scale solar, including medium voltage terminations and site work.</p>
+        <a class="btn" href={url('/utility/')}>Utility &amp; commercial services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq">
+      <h2>Common questions</h2>
+      <div>
+        {questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <Closing />
+</Base>
+
+<style>
+  .list { padding-bottom: var(--section); }
+  .list section { display: grid; grid-template-columns: 1fr 1.5fr 1.1fr; gap: 1.25rem clamp(2rem, 5vw, 4.5rem); padding-block: clamp(2.25rem, 4vw, 3.5rem); border-top: 1px solid var(--line); }
+  .list h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); }
+  .body p + p { margin-top: 1rem; }
+  .list li { padding: 0.45rem 0 0.45rem 1.6rem; position: relative; }
+  .list li::before { content: ''; position: absolute; left: 0; top: 1rem; width: 10px; height: 10px; border: 2.5px solid var(--gold); border-radius: 50%; }
+  .commercial { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .commercial img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); }
+  .commercial .lead { margin: 1.25rem 0 2rem; }
+  .faq { display: grid; grid-template-columns: 1fr 1.9fr; gap: 2rem; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 1.2rem 2.5rem 1.2rem 0; font-size: 1.15rem; font-weight: 650; color: var(--navy); list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 0.5rem; top: 0.85rem; font-size: 1.6rem; font-weight: 400; }
+  details[open] summary::after { content: '\2212'; }
+  details p { padding-bottom: 1.4rem; max-width: 40em; color: var(--muted); }
+  @media (max-width: 60rem) {
+    .list section { grid-template-columns: 1fr 1fr; }
+    .list h2 { grid-column: 1 / -1; }
+    .commercial, .faq { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 40rem) { .list section { grid-template-columns: 1fr; } }
+</style>

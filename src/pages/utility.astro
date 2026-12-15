@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { photo } from '../data/photos';
+import { url } from '../data/site';
+
+const work = [
+  { name: 'Project management and construction', photo: 'ground-inverter-line', alt: 'Long row of string inverters being installed beside a solar field',
+    items: ['Utility scale solar project management', 'Utility scale solar construction', 'Ground mount and rooftop arrays', 'Commercial electrical contracting', 'Inverter racking and termination'] },
+  { name: 'Medium and high voltage', photo: 'mv-elbows', alt: 'Elbow connectors installed in a pad-mounted transformer',
+    items: ['Terminations, testing and repair', 'Cold shrink and hot shrink terminations', 'Transformer terminations', 'Riser bank installation'] },
+  { name: 'Site work, pads and communications', photo: 'pad-rebar', alt: 'Rebar grid and conduit stubs in a formed equipment pad',
+    items: ['Excavation, trenching and site prep', 'Equipment and switchgear pad construction', 'Conduit rough-in', 'Exothermic welding', 'SCADA and data acquisition racks'] },
+];
+---
+<Base
+  title="Utility Scale & Commercial Solar Construction | Texoma Solar"
+  description="Utility scale and commercial solar project management and construction: NCCER certified medium voltage work, terminations, switchgear pads, inverter racking, SCADA and site prep."
+>
+  <section class="navy head">
+    <div class="wrap page-head">
+      <h1>Utility-scale and commercial solar</h1>
+      <p class="lead">Project management and construction for ground mount and rooftop arrays, from site prep to the last medium voltage termination.</p>
+      <div class="actions">
+        <a class="btn" href={url('/contact/?interest=utility')}>Discuss a project</a>
+        <a class="btn quiet" href={url('/projects/')}>View project photos</a>
+      </div>
+    </div>
+  </section>
+  <Image class="banner" src={photo('rooftop-cable-tray')} alt="Cable trays leading to groups of inverters on a commercial roof" widths={[800, 1400, 2200]} sizes="100vw" loading="eager" />
+
+  <section class="section">
+    <div class="wrap about">
+      <h2>One contractor, from dirt to data</h2>
+      <p class="lead">We are an NCCER certified medium voltage contractor and a specialist in communications, data acquisition and SCADA equipment. That means trenching, pads, racking, terminations and monitoring can stay with one crew.</p>
+    </div>
+  </section>
+
+  <div class="wrap work">
+    {work.map((w) => (
+      <section>
+        <Image src={photo(w.photo)} alt={w.alt} widths={[500, 900, 1300]} sizes="(max-width: 48rem) 100vw, 45vw" />
+        <div>
+          <h2>{w.name}</h2>
+          <ul>{w.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <Closing title="Have a site in mind?" text="Send the location, the scope and your schedule. We'll follow up to talk through the details." />
+</Base>
+
+<style>
+  .page-head .actions { margin-top: 2rem; }
+  .banner { width: 100%; height: clamp(17rem, 48vw, 38rem); object-fit: cover; object-position: 50% 60%; }
+  .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.25rem clamp(2rem, 6vw, 6rem); }
+  .work { display: grid; gap: clamp(3rem, 6vw, 5rem); padding-bottom: var(--section); }
+  .work section { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .work section:nth-child(even) img { order: 1; }
+  .work img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  .work h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+  .work ul { margin-top: 1.25rem; }
+  .work li { padding-block: 0.8rem; border-top: 1px solid var(--line); }
+  @media (max-width: 48rem) {
+    .about, .work section { grid-template-columns: 1fr; }
+    .work section:nth-child(even) img { order: 0; }
+  }
+</style>

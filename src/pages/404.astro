@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+---
+<Base title="Page not found | Texoma Solar" description="This page could not be found." noindex>
+  <div class="wrap page-head">
+    <h1>We couldn't find that page</h1>
+    <p class="lead">It may have moved when we rebuilt the site.</p>
+    <div class="actions" style="margin-top:2rem">
+      <a class="btn" href={url('/')}>Go to the home page</a>
+      <a class="btn quiet" href={url('/contact/')}>Contact us</a>
+    </div>
+  </div>
+</Base>
