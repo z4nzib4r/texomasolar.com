@@ -1,99 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import { services, site } from '../data/site';
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+import { site } from '../data/site';
 ---
 <Base
   title="Contact Texoma Solar | Denison, TX | 903-231-2140"
-  description="Request a consultation for solar, EV charging, Tesla equipment or backup power. Call 903-231-2140 or send a message to Texoma Solar in Denison, Texas."
+  description="Request a consultation for solar, EV charging, Tesla equipment or backup power. Call 903-231-2140 or email Texoma Solar in Denison, Texas."
 >
-  <div class="wrap grid">
-    <div>
-      <h1>Tell us what you're planning</h1>
-      <p class="lead">A few details are enough to start. If you would rather talk it through, call us.</p>
-      <dl>
-        <div><dt>Phone</dt><dd><a class="phone" href={site.phoneHref}>{site.phone}</a></dd></div>
-        <div><dt>Email</dt><dd><a class="textlink" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-        <div><dt>Address</dt><dd>{site.street}<br />{site.city}, {site.state} {site.zip}<br /><a class="textlink" href={site.mapUrl}>Get directions</a></dd></div>
-      </dl>
-    </div>
-
-    <form class="mist" action={endpoint || `mailto:${site.email}`} method="post" data-endpoint={endpoint} data-email={site.email}>
-      <div class="pair">
-        <label>First name <input name="first_name" autocomplete="given-name" required /></label>
-        <label><span>Last name <small>optional</small></span> <input name="last_name" autocomplete="family-name" /></label>
+  <div class="wrap page-head">
+    <h1>Tell us what you're planning</h1>
+    <p class="lead">Call or email us about your project. A few details are enough to start.</p>
+    <dl>
+      <div><dt>Phone</dt><dd><a class="phone" href={site.phoneHref}>{site.phone}</a></dd></div>
+      <div><dt>Email</dt><dd><a class="email" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div>
+        <dt>Address</dt>
+        <dd>
+          <address>{site.street}<br />{site.city}, {site.state} {site.zip}</address>
+          <a class="textlink" href={site.mapUrl}>Get directions</a>
+        </dd>
       </div>
-      <div class="pair">
-        <label>Email <input type="email" name="email" autocomplete="email" required /></label>
-        <label><span>Phone <small>optional</small></span> <input type="tel" name="phone" autocomplete="tel" /></label>
-      </div>
-      <label>What can we help with?
-        <select name="interest">
-          {services.map((s) => <option value={s.id}>{s.name}</option>)}
-          <option value="utility">Utility or commercial project</option>
-          <option value="other">Something else</option>
-        </select>
-      </label>
-      <label>Message <textarea name="message" rows="6" required></textarea></label>
-      <button class="btn" type="submit">{endpoint ? 'Send message' : 'Write email'}</button>
-      <p class="status" role="status">{endpoint ? '' : 'This opens your email app with your message filled in.'}</p>
-    </form>
+    </dl>
   </div>
 </Base>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>('form')!;
-  const status = form.querySelector<HTMLElement>('.status')!;
-  const button = form.querySelector('button')!;
-  const select = form.querySelector('select')!;
-  const { endpoint, email } = form.dataset;
-
-  const wanted = new URLSearchParams(location.search).get('interest');
-  if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const topic = select.selectedOptions[0].text;
-
-    if (!endpoint) {
-      const name = [data.get('first_name'), data.get('last_name')].filter(Boolean).join(' ');
-      const body = [data.get('message'), '', name, data.get('email'), data.get('phone')].filter((v) => v !== null).join('\n');
-      location.href = `mailto:${email}?subject=${encodeURIComponent(`Consultation request: ${topic}`)}&body=${encodeURIComponent(body)}`;
-      status.textContent = `Your email app should now be open. If it isn't, write to ${email}.`;
-      return;
-    }
-
-    button.disabled = true;
-    status.textContent = 'Sending…';
-    try {
-      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      status.textContent = 'Message sent. Thank you. We will be in touch.';
-    } catch {
-      status.textContent = `Your message was not sent. Please try again, or email ${email}.`;
-    } finally {
-      button.disabled = false;
-    }
-  });
-</script>
-
 <style>
-  .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem clamp(2.5rem, 7vw, 7rem); align-items: start; padding-block: clamp(3rem, 7vw, 5.5rem) var(--section); }
-  h1 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); }
-  .lead { margin-top: 1.25rem; }
-  dl { margin-top: 2.25rem; }
-  dl div { display: grid; grid-template-columns: 6rem 1fr; align-items: baseline; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  dl { margin-top: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+  dl div { display: grid; grid-template-columns: minmax(6rem, 1fr) 3fr; gap: 0.5rem 2rem; align-items: baseline; padding-block: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--line); }
   dt { color: var(--muted); }
-  .phone { font-size: 1.6rem; font-weight: 700; color: var(--navy); text-decoration: none; line-height: 1.2; }
-  form { display: grid; gap: 1.25rem; padding: clamp(1.25rem, 3.5vw, 2.5rem); border-radius: var(--radius); }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  label { display: grid; gap: 0.4rem; font-weight: 600; color: var(--navy); }
-  small { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
-  input, select, textarea { width: 100%; min-height: 3rem; padding: 0.7rem 0.85rem; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid #8496ad; border-radius: var(--radius); }
-  textarea { resize: vertical; }
-  .status { color: var(--muted); font-size: 1rem; }
-  @media (max-width: 60rem) { .grid { grid-template-columns: 1fr; } }
-  @media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } form { margin-inline: calc(var(--gutter) * -1); border-radius: 0; padding: 2rem var(--gutter); } }
+  dd { color: var(--navy); font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.35; }
+  dd a { display: inline-block; }
+  .phone, .email { font-weight: 700; line-height: 1.1; letter-spacing: -0.022em; text-decoration: none; }
+  .phone { font-size: clamp(2.5rem, 7vw, 4.75rem); font-variant-numeric: tabular-nums; }
+  .email { font-size: clamp(1.5rem, 4.2vw, 2.9rem); overflow-wrap: anywhere; }
+  .phone:hover, .email:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
+  address { font-style: normal; }
+  .textlink { margin-top: 0.75rem; font-size: 1.0625rem; }
+  @media (max-width: 40rem) { dl div { grid-template-columns: 1fr; } }
 </style>

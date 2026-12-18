@@ -10,8 +10,12 @@ npm run build    # type check, then output to dist/
 
 - Phone, address, licenses, services and steps: `src/data/site.ts`
 - Project photos and captions: `src/data/photos.ts` (image files in `src/assets/photos/`)
-- Contact form: set `PUBLIC_FORM_ENDPOINT` (see `.env.example`). Without it, the form opens the visitor's email app.
 
 ## Deploying
 
-Every push to `main` builds and deploys to GitHub Pages. The workflow works out the URL and sub-path itself, so after a custom domain is set in the repo's Pages settings, re-run it and links follow. To connect the contact form in production, add `PUBLIC_FORM_ENDPOINT` as a repository Actions variable.
+Every push to `main` builds the site and deploys it to Cloudflare (Workers static assets, configured in `wrangler.jsonc`) through `.github/workflows/deploy.yml`.
+
+The workflow needs two repository Actions secrets:
+
+- `CLOUDFLARE_API_TOKEN`: an API token made from Cloudflare's "Edit Cloudflare Workers" template
+- `CLOUDFLARE_ACCOUNT_ID`: shown on the Workers & Pages overview in the Cloudflare dashboard

@@ -1,6 +1,6 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Prefixes an internal path, so links work at the domain root and under a GitHub Pages sub-path. */
+/** Prefixes an internal path, so links still work if the site is ever served under a sub-path. */
 export const url = (path: string) => base + path;
 
 export const site = {
